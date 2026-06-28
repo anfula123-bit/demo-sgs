@@ -1,0 +1,145 @@
+/* ================================================================
+   ContactSection.module.css
+   ================================================================ */
+
+.contact {
+  background: var(--bg-secondary);
+  position: relative;
+}
+
+.contact::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-medium), transparent);
+}
+
+/* ── Form wrapper ────────────────────────────────────────────── */
+.form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+/* ── Form field ──────────────────────────────────────────────── */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.fullWidth {
+  grid-column: 1 / -1;
+}
+
+/* ── Label ───────────────────────────────────────────────────── */
+.label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.required {
+  color: var(--red-500);
+  margin-left: 2px;
+}
+
+/* ── Input / Textarea ────────────────────────────────────────── */
+.input {
+  padding: 0.75rem 1rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast),
+              background var(--transition-fast);
+  outline: none;
+  width: 100%;
+  appearance: none;
+}
+
+.input::placeholder {
+  color: var(--text-muted);
+}
+
+.input:focus {
+  border-color: var(--border-strong);
+  box-shadow: 0 0 0 3px rgba(229, 23, 23, 0.12);
+  background: var(--bg-card-hover);
+}
+
+.input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.inputError {
+  border-color: var(--red-600);
+  box-shadow: 0 0 0 3px rgba(229, 23, 23, 0.1);
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 130px;
+}
+
+/* ── Error message ───────────────────────────────────────────── */
+.errorMsg {
+  font-size: 0.78rem;
+  color: var(--red-400);
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* ── Submit wrapper ──────────────────────────────────────────── */
+.submitWrapper {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.5rem;
+}
+
+.submitBtn {
+  min-width: 160px;
+  justify-content: center;
+}
+
+.submitBtn:disabled {
+  opacity: 0.75;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.sentBtn {
+  background: linear-gradient(135deg, #16a34a, #15803d) !important;
+  box-shadow: 0 4px 20px rgba(22, 163, 74, 0.4) !important;
+}
+
+/* ── Inline spinner ──────────────────────────────────────────── */
+.spinnerInline {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spinInline 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spinInline {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .form { grid-template-columns: 1fr; }
+  .submitWrapper { justify-content: stretch; }
+  .submitBtn { width: 100%; }
+}
